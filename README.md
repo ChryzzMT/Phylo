@@ -85,7 +85,15 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:4321/laboratories/mruv](http://localhost:4321/laboratories/mruv) and scroll to **Simulador MRUV**. Use Reproducir, Pausar, and Reiniciar. The kinematic parameters (`x0`, `v0`, `a`, `railLength`) load from `platform/public/data/mruv.json` and are printed in the browser console.
+Open a laboratory and scroll to its simulator:
+
+* [MRUV](http://localhost:4321/laboratories/mruv) — Reproducir, Pausar, and Reiniciar. Parameters load from `platform/public/data/mruv.json`.
+* [Statics](http://localhost:4321/laboratories/statics) — three forces on the force table. Masses and angles load from `platform/public/data/statics.json`.
+* [Pendulum](http://localhost:4321/laboratories/pendulum) — Soltar, Pausar, and Reiniciar. `L`, `m`, `theta0`, and `g` load from `platform/public/data/pendulum.json`.
+
+Each page prints the loaded JSON in the browser console. Scene scale is 1 unit = 1 meter.
+
+The force-table model is prepared with `platform/scripts/prepare-mesa-fuerzas.py` (see `platform/README.md`). The pendulum stand is built in the page with Three.js; it does not use an external mesh.
 
 ---
 

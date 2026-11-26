@@ -1,0 +1,210 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import '../../styles/pendulum-laboratory.css';
+import '../../styles/pendulum-simulator.css';
+---
+
+<MainLayout title="Pendulum Laboratory — PHYLO">
+	<nav class="breadcrumb" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li>
+			<li><a href="/laboratories">Laboratories</a></li>
+			<li aria-current="page">Pendulum</li>
+		</ol>
+	</nav>
+
+	<header class="pendulum-page-header">
+		<p class="pendulum-page-header__eyebrow">Mechanical energy</p>
+		<h1>Pendulum Laboratory</h1>
+		<p class="pendulum-page-header__description">
+			Release a rigid pendulum from rest and watch potential energy turn into kinetic energy
+			without changing the total.
+		</p>
+		<p class="pendulum-status">Available</p>
+	</header>
+
+	<div
+		class="pendulum-main-image-placeholder"
+		role="img"
+		aria-label="Placeholder for the Pendulum Laboratory main image"
+	>
+		Pendulum Laboratory main image placeholder
+	</div>
+
+	<section class="pendulum-section pendulum-section--overview" aria-labelledby="about-laboratory-title">
+		<div>
+			<h2 id="about-laboratory-title">What is this laboratory?</h2>
+			<p>
+				The bench apparatus is a heavy base, a tall post, and a black circular track. A rigid
+				arm with a yellow bob swings from the top of the post. Students compare the height of
+				the bob with its speed and check that the mechanical energy stays constant.
+			</p>
+		</div>
+		<div>
+			<h2>What will students learn?</h2>
+			<ul class="pendulum-concepts-list">
+				<li>Angular displacement</li>
+				<li>Angular velocity</li>
+				<li>Gravitational potential energy</li>
+				<li>Kinetic energy</li>
+				<li>Conservation of mechanical energy</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="pendulum-section" aria-labelledby="needs-title">
+		<h2 id="needs-title">What do you need?</h2>
+		<ul class="pendulum-components-list">
+			<li>Pendulum stand with a heavy base</li>
+			<li>Rigid arm and yellow bob</li>
+			<li>Circular reference track</li>
+		</ul>
+	</section>
+
+	<section class="pendulum-section" aria-labelledby="resources-title">
+		<h2 id="resources-title">Resources</h2>
+		<div class="pendulum-resources-grid">
+			<article class="pendulum-resource">
+				<h3>Documentation</h3>
+				<p>Not available yet.</p>
+			</article>
+			<article class="pendulum-resource">
+				<h3>Software</h3>
+				<p><a href="#simulador">Open the pendulum simulator</a> on this page.</p>
+			</article>
+			<article class="pendulum-resource">
+				<h3>GitHub</h3>
+				<p>Repository link not available yet.</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="pendulum-section pendulum-simulator" id="simulador" lang="es" aria-labelledby="simulator-title">
+		<h2 id="simulator-title">Simulador del péndulo</h2>
+		<p>
+			El brazo parte del reposo en θ₀. En cada cuadro se integra θ″ = −(g/L) sen θ con el
+			método de Euler semi-implícito. La energía potencial es Ep = mgL(1 − cos θ) y la
+			cinética Ec = ½m(Lθ′)². La suma se conserva.
+		</p>
+
+		<div class="pendulum-simulator__layout">
+			<div class="pendulum-simulator__viewport" id="pendulum-viewport">
+				<canvas
+					id="pendulum-canvas"
+					aria-label="Vista 3D del péndulo. El brazo con la esfera amarilla oscila junto al arco negro."
+				></canvas>
+				<p id="pendulum-status" class="pendulum-simulator__status" role="status">Cargando el péndulo…</p>
+			</div>
+
+			<div class="pendulum-simulator__panel">
+				<p class="pendulum-simulator__equation">θ″ = −(g/L) sen θ</p>
+				<div class="pendulum-simulator__buttons">
+					<button type="button" id="pendulum-release">Soltar</button>
+					<button type="button" id="pendulum-pause" disabled>Pausar</button>
+					<button type="button" id="pendulum-reset">Reiniciar</button>
+				</div>
+
+				<label class="pendulum-simulator__field" for="pendulum-theta">
+					<span>Ángulo inicial θ₀</span>
+					<span class="pendulum-simulator__field-value"><span id="pendulum-theta-value">40</span>°</span>
+					<input id="pendulum-theta" type="range" min="5" max="75" step="1" value="40" />
+				</label>
+
+				<label class="pendulum-simulator__field" for="pendulum-length">
+					<span>Longitud L</span>
+					<span class="pendulum-simulator__field-value"><span id="pendulum-length-value">0.80</span> m</span>
+					<input id="pendulum-length" type="range" min="0.3" max="1.2" step="0.01" value="0.8" />
+				</label>
+
+				<p class="pendulum-simulator__hint">
+					Antes de soltar, el brazo sigue a θ₀ y L. Durante el movimiento, esos valores se
+					aplican al reiniciar.
+				</p>
+
+				<dl class="pendulum-simulator__facts">
+					<div>
+						<dt>Masa m</dt>
+						<dd id="pendulum-mass">0.050 kg</dd>
+					</div>
+					<div>
+						<dt>Gravedad g</dt>
+						<dd id="pendulum-g">9.81 m/s²</dd>
+					</div>
+				</dl>
+
+				<dl class="pendulum-simulator__readout">
+					<div>
+						<dt>Ángulo θ</dt>
+						<dd id="pendulum-angle">0.0°</dd>
+					</div>
+					<div>
+						<dt>Velocidad angular θ′</dt>
+						<dd id="pendulum-omega">0.00 rad/s</dd>
+					</div>
+				</dl>
+
+				<dl class="pendulum-energy">
+					<div class="pendulum-energy__row">
+						<dt>Energía potencial Ep</dt>
+						<dd id="pendulum-ep">0.000 J</dd>
+						<div class="pendulum-bar" aria-hidden="true">
+							<span id="pendulum-ep-bar" class="pendulum-bar__fill pendulum-bar__fill--ep"></span>
+						</div>
+					</div>
+					<div class="pendulum-energy__row">
+						<dt>Energía cinética Ec</dt>
+						<dd id="pendulum-ec">0.000 J</dd>
+						<div class="pendulum-bar" aria-hidden="true">
+							<span id="pendulum-ec-bar" class="pendulum-bar__fill pendulum-bar__fill--ec"></span>
+						</div>
+					</div>
+					<div class="pendulum-energy__row">
+						<dt>Energía total</dt>
+						<dd id="pendulum-et">0.000 J</dd>
+						<div class="pendulum-bar" aria-hidden="true">
+							<span id="pendulum-et-bar" class="pendulum-bar__fill pendulum-bar__fill--et"></span>
+						</div>
+					</div>
+				</dl>
+
+				<p class="pendulum-simulator__hint">
+					Las barras usan como escala la energía del lanzamiento. Arrastra para girar la vista.
+					La rueda acerca o aleja.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<script>
+		import { mountPendulumSimulator } from '../../scripts/pendulum-simulator.js';
+
+		mountPendulumSimulator(document.querySelector('#simulador'));
+	</script>
+
+	<section class="pendulum-section" aria-labelledby="gallery-title">
+		<h2 id="gallery-title">Laboratory Gallery</h2>
+		<div class="pendulum-gallery-grid">
+			<div
+				class="pendulum-gallery-placeholder"
+				role="img"
+				aria-label="Placeholder for a future Pendulum Laboratory photograph"
+			>
+				Future laboratory photograph
+			</div>
+			<div
+				class="pendulum-gallery-placeholder"
+				role="img"
+				aria-label="Placeholder for a future Pendulum experiment photograph"
+			>
+				Future experiment photograph
+			</div>
+			<div
+				class="pendulum-gallery-placeholder"
+				role="img"
+				aria-label="Placeholder for a future Pendulum setup photograph"
+			>
+				Future setup photograph
+			</div>
+		</div>
+	</section>
+</MainLayout>

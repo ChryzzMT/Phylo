@@ -1,0 +1,18 @@
+{
+  "name": "Estática — mesa de fuerzas",
+  "description": "Tres fuerzas concurrentes sobre el anillo. F = (m/1000)·g, con m en gramos. El ángulo se lee en el transportador: 0° sobre +X y aumenta en sentido antihorario visto desde arriba.",
+  "model": "/models/mesa-fuerzas.glb",
+  "g": 9.81,
+  "equilibriumThreshold": 0.02,
+  "units": {
+    "mass": "g",
+    "angle": "deg",
+    "force": "N",
+    "g": "m/s^2"
+  },
+  "forces": [
+    { "id": "F1", "mass": 150, "angle": 0 },
+    { "id": "F2", "mass": 150, "angle": 120 },
+    { "id": "F3", "mass": 150, "angle": 240 }
+  ]
+}

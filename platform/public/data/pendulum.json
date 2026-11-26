@@ -1,0 +1,16 @@
+{
+  "name": "Péndulo — conservación de la energía",
+  "description": "Péndulo rígido que parte del reposo. θ se mide desde la vertical. theta0 está en grados; la integración usa radianes. 1 unidad de la escena = 1 m.",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "angle": "deg",
+    "g": "m/s^2",
+    "energy": "J"
+  },
+  "L": 0.8,
+  "m": 0.05,
+  "theta0": 40,
+  "g": 9.81,
+  "equation": "theta'' = -(g/L)*sin(theta)"
+}

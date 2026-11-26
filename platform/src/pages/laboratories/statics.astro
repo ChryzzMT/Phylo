@@ -1,0 +1,249 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import '../../styles/statics-laboratory.css';
+import '../../styles/statics-simulator.css';
+
+// Astro repeats this list into plain HTML fieldsets when it builds the page.
+const forces = [
+	{ id: '0', name: 'Fuerza 1', swatch: 'f1' },
+	{ id: '1', name: 'Fuerza 2', swatch: 'f2' },
+	{ id: '2', name: 'Fuerza 3', swatch: 'f3' },
+];
+---
+
+<MainLayout title="Statics Laboratory — PHYLO">
+	<nav class="breadcrumb" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li>
+			<li><a href="/laboratories">Laboratories</a></li>
+			<li aria-current="page">Statics</li>
+		</ol>
+	</nav>
+
+	<header class="statics-page-header">
+		<p class="statics-page-header__eyebrow">Concurrent forces</p>
+		<h1>Statics Laboratory</h1>
+		<p class="statics-page-header__description">
+			Balance three forces on a force table and compare the resultant with the condition for
+			equilibrium.
+		</p>
+		<p class="statics-status">Available</p>
+	</header>
+
+	<div
+		class="statics-main-image-placeholder"
+		role="img"
+		aria-label="Placeholder for the Statics Laboratory main image"
+	>
+		Statics Laboratory main image placeholder
+	</div>
+
+	<section class="statics-section statics-section--overview" aria-labelledby="about-laboratory-title">
+		<div>
+			<h2 id="about-laboratory-title">What is this laboratory?</h2>
+			<p>
+				Students hang known masses from pulleys around a graduated table. Each mass pulls the
+				center ring along the angle set on the protractor. The ring stays put only when the
+				vector sum of the forces is zero.
+			</p>
+		</div>
+		<div>
+			<h2>What will students learn?</h2>
+			<ul class="statics-concepts-list">
+				<li>Force as a vector</li>
+				<li>Components Fx and Fy</li>
+				<li>Resultant and equilibrant</li>
+				<li>The equilibrium condition</li>
+				<li>Reading a force table</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="statics-section" aria-labelledby="needs-title">
+		<h2 id="needs-title">What do you need?</h2>
+		<ul class="statics-components-list">
+			<li>Force table with a 360° protractor</li>
+			<li>Three pulleys and cords</li>
+			<li>Hangers and slotted masses</li>
+		</ul>
+	</section>
+
+	<section class="statics-section" aria-labelledby="resources-title">
+		<h2 id="resources-title">Resources</h2>
+		<div class="statics-resources-grid">
+			<article class="statics-resource">
+				<h3>Documentation</h3>
+				<p>Not available yet.</p>
+			</article>
+			<article class="statics-resource">
+				<h3>Software</h3>
+				<p><a href="#simulador">Open the statics simulator</a> on this page.</p>
+			</article>
+			<article class="statics-resource">
+				<h3>GitHub</h3>
+				<p>Repository link not available yet.</p>
+			</article>
+		</div>
+	</section>
+
+	<section class="statics-section statics-simulator" id="simulador" lang="es" aria-labelledby="simulator-title">
+		<h2 id="simulator-title">Simulador de estática</h2>
+		<p>
+			Tres fuerzas tiran del anillo central. Cada una vale F = m·g y sigue el ángulo del
+			transportador: 0° en +X, en sentido antihorario visto desde arriba. En cada cuadro se
+			calculan ΣFx, ΣFy, la resultante y la equilibrante.
+		</p>
+
+		<div class="statics-simulator__layout">
+			<div class="statics-simulator__viewport" id="statics-viewport">
+				<canvas
+					id="statics-canvas"
+					aria-label="Vista 3D de la mesa de fuerzas. Las poleas giran con el ángulo de cada fuerza."
+				></canvas>
+				<p id="statics-status" class="statics-simulator__status" role="status">Cargando la mesa de fuerzas…</p>
+			</div>
+
+			<div class="statics-simulator__panel">
+				<p id="statics-equilibrium" class="statics-equilibrium">Calculando…</p>
+				<p class="statics-simulator__equation">F = m·g</p>
+				<div class="statics-simulator__buttons">
+					<button type="button" id="statics-play">Reproducir</button>
+					<button type="button" id="statics-pause" disabled>Pausar</button>
+					<button type="button" id="statics-reset">Reiniciar</button>
+				</div>
+
+				{
+					forces.map((force) => (
+						<fieldset class="statics-simulator__force">
+							<legend>
+								<span class:list={['statics-swatch', `statics-swatch--${force.swatch}`]} />
+								{force.name}
+							</legend>
+							<label class="statics-simulator__field" for={`statics-m-${force.id}`}>
+								<span>Masa m</span>
+								<span class="statics-simulator__field-value">
+									<span id={`statics-m-${force.id}-value`}>150</span> g
+								</span>
+								<input id={`statics-m-${force.id}`} type="range" min="0" max="500" step="5" value="150" />
+							</label>
+							<label class="statics-simulator__field" for={`statics-a-${force.id}`}>
+								<span>Ángulo θ</span>
+								<span class="statics-simulator__field-value">
+									<span id={`statics-a-${force.id}-value`}>0</span>°
+								</span>
+								<input id={`statics-a-${force.id}`} type="range" min="0" max="360" step="1" value="0" />
+							</label>
+						</fieldset>
+					))
+				}
+
+				<p class="statics-simulator__hint">
+					Pausar congela la mesa para leer la tabla. Reiniciar vuelve a los valores de
+					statics.json. Fx = F cos θ y Fy = F sin θ.
+				</p>
+
+				<dl class="statics-simulator__facts">
+					<div>
+						<dt>Gravedad g</dt>
+						<dd id="statics-g">9.81 m/s²</dd>
+					</div>
+					<div>
+						<dt><span class="statics-swatch statics-swatch--r"></span> Resultante</dt>
+						<dd id="statics-r-a">—</dd>
+					</div>
+					<div>
+						<dt><span class="statics-swatch statics-swatch--e"></span> Equilibrante</dt>
+						<dd id="statics-e-a">—</dd>
+					</div>
+				</dl>
+
+				<p class="statics-simulator__hint">Arrastra para girar la vista. La rueda acerca o aleja.</p>
+			</div>
+		</div>
+
+		<div class="statics-table-wrap">
+			<table class="statics-table">
+				<caption class="statics-simulator__hint">Componentes en el plano del transportador.</caption>
+				<thead>
+					<tr>
+						<th scope="col">Fuerza</th>
+						<th scope="col">F (N)</th>
+						<th scope="col">Fx (N)</th>
+						<th scope="col">Fy (N)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">F₁</th>
+						<td id="statics-f0-f">0.000</td>
+						<td id="statics-f0-x">0.000</td>
+						<td id="statics-f0-y">0.000</td>
+					</tr>
+					<tr>
+						<th scope="row">F₂</th>
+						<td id="statics-f1-f">0.000</td>
+						<td id="statics-f1-x">0.000</td>
+						<td id="statics-f1-y">0.000</td>
+					</tr>
+					<tr>
+						<th scope="row">F₃</th>
+						<td id="statics-f2-f">0.000</td>
+						<td id="statics-f2-x">0.000</td>
+						<td id="statics-f2-y">0.000</td>
+					</tr>
+					<tr class="statics-table__sum">
+						<th scope="row">Σ</th>
+						<td></td>
+						<td id="statics-sum-x">0.000</td>
+						<td id="statics-sum-y">0.000</td>
+					</tr>
+					<tr class="statics-table__sum">
+						<th scope="row">Resultante</th>
+						<td id="statics-r-f">0.000</td>
+						<td id="statics-r-x">0.000</td>
+						<td id="statics-r-y">0.000</td>
+					</tr>
+					<tr class="statics-table__sum">
+						<th scope="row">Equilibrante</th>
+						<td id="statics-e-f">0.000</td>
+						<td id="statics-e-x">0.000</td>
+						<td id="statics-e-y">0.000</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script>
+		import { mountStaticsSimulator } from '../../scripts/statics-simulator.js';
+
+		mountStaticsSimulator(document.querySelector('#simulador'));
+	</script>
+
+	<section class="statics-section" aria-labelledby="gallery-title">
+		<h2 id="gallery-title">Laboratory Gallery</h2>
+		<div class="statics-gallery-grid">
+			<div
+				class="statics-gallery-placeholder"
+				role="img"
+				aria-label="Placeholder for a future Statics Laboratory photograph"
+			>
+				Future laboratory photograph
+			</div>
+			<div
+				class="statics-gallery-placeholder"
+				role="img"
+				aria-label="Placeholder for a future Statics experiment photograph"
+			>
+				Future experiment photograph
+			</div>
+			<div
+				class="statics-gallery-placeholder"
+				role="img"
+				aria-label="Placeholder for a future Statics setup photograph"
+			>
+				Future setup photograph
+			</div>
+		</div>
+	</section>
+</MainLayout>
